@@ -20,6 +20,8 @@ public class ContaController : ContaRepository
 
     public Conta Cadastrar(Conta conta)
     {
+        ValidarContaParaCadastro(conta);
+
         conta.Numero = GerarNumero();
         _contas.Add(conta);
 
@@ -54,5 +56,23 @@ public class ContaController : ContaRepository
     private int GerarNumero()
     {
         return _proximoNumero++;
+    }
+
+    private static void ValidarContaParaCadastro(Conta conta)
+    {
+        if (conta.Agencia <= 0)
+        {
+            throw new ArgumentException("A agência deve ser maior que zero.");
+        }
+
+        if (string.IsNullOrWhiteSpace(conta.Titular))
+        {
+            throw new ArgumentException("O titular da conta é obrigatório.");
+        }
+
+        if (conta.Saldo < 0)
+        {
+            throw new ArgumentException("O saldo inicial não pode ser negativo.");
+        }
     }
 }
