@@ -20,7 +20,7 @@ public class ContaController : ContaRepository
 
     public Conta Cadastrar(Conta conta)
     {
-        ValidarContaParaCadastro(conta);
+        ValidarConta(conta);
 
         conta.Numero = GerarNumero();
         _contas.Add(conta);
@@ -30,12 +30,32 @@ public class ContaController : ContaRepository
 
     public bool Atualizar(Conta contaAtualizada)
     {
-        return false;
+        ValidarConta(contaAtualizada);
+
+        var indice = _contas.FindIndex(conta => conta.Numero == contaAtualizada.Numero);
+
+        if (indice < 0)
+        {
+            return false;
+        }
+
+        _contas[indice] = contaAtualizada;
+
+        return true;
     }
 
     public bool Deletar(int numero)
     {
-        return false;
+        var conta = ProcurarPorNumero(numero);
+
+        if (conta is null)
+        {
+            return false;
+        }
+
+        _contas.Remove(conta);
+
+        return true;
     }
 
     public bool Sacar(int numero, decimal valor)
@@ -58,7 +78,7 @@ public class ContaController : ContaRepository
         return _proximoNumero++;
     }
 
-    private static void ValidarContaParaCadastro(Conta conta)
+    private static void ValidarConta(Conta conta)
     {
         if (conta.Agencia <= 0)
         {
