@@ -1,4 +1,5 @@
 using ContaBancaria.Controller;
+using ContaBancaria.Models;
 using ContaBancaria.Util;
 
 namespace ContaBancaria;
@@ -33,23 +34,23 @@ public class Menu
             switch (opcao)
             {
                 case 1:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    CriarConta();
                     break;
 
                 case 2:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    ListarContas();
                     break;
 
                 case 3:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    BuscarConta();
                     break;
 
                 case 4:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    AtualizarConta();
                     break;
 
                 case 5:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    ApagarConta();
                     break;
 
                 case 6:
@@ -81,13 +82,180 @@ public class Menu
         } while (opcao != 0);
     }
 
-    private static void ExibirCabecalho()
+    private static void CriarConta()
     {
-        Console.Clear();
+        Console.WriteLine("CRIAR CONTA\n");
 
-        Console.WriteLine(Cores.Ciano + "========================================" + Cores.Reset);
-        Console.WriteLine(Cores.Ciano + "       SISTEMA CONTA BANCÁRIA           " + Cores.Reset);
-        Console.WriteLine(Cores.Ciano + "========================================" + Cores.Reset);
+        Console.Write("Agência: ");
+        var agencia = LerInteiro();
+
+        Console.Write("Titular: ");
+        var titular = Console.ReadLine() ?? string.Empty;
+
+        Console.Write("Saldo inicial: ");
+        var saldo = LerDecimal();
+
+        Console.Write("Tipo da conta (1 - Corrente | 2 - Poupança): ");
+        var tipo = LerInteiro();
+
+        Conta conta;
+
+        if (tipo == (int)TipoConta.Corrente)
+        {
+            Console.Write("Limite: ");
+            var limite = LerDecimal();
+
+            conta = new ContaCorrente(0, agencia, titular, saldo, limite);
+        }
+        else if (tipo == (int)TipoConta.Poupanca)
+        {
+            Console.Write("Dia de aniversário da poupança: ");
+            var aniversario = LerInteiro();
+
+            conta = new ContaPoupanca(0, agencia, titular, saldo, aniversario);
+        }
+        else
+        {
+            ExibirErro("Tipo de conta inválido.");
+            return;
+        }
+
+        try
+        {
+            var contaCriada = Controller.Cadastrar(conta);
+            ExibirSucesso($"Conta criada com sucesso. Número: {contaCriada.Numero}");
+        }
+        catch (ArgumentException erro)
+        {
+            ExibirErro(erro.Message);
+        }
+    }
+
+    private static void ListarContas()
+    {
+        Console.WriteLine("LISTAR CONTAS\n");
+
+        var contas = Controller.ListarTodas();
+
+        if (!contas.Any())
+        {
+            Console.WriteLine("Nenhuma conta cadastrada.");
+            return;
+        }
+
+        foreach (var conta in contas)
+        {
+            Console.WriteLine(conta.Visualizar());
+            Console.WriteLine("----------------------------------------");
+        }
+    }
+
+    private static void BuscarConta()
+    {
+        Console.Write("Digite o número da conta: ");
+        var numero = LerInteiro();
+
+        var conta = Controller.ProcurarPorNumero(numero);
+
+        if (conta is null)
+        {
+            ExibirErro("Conta não encontrada.");
+            return;
+        }
+
+        Console.WriteLine(conta.Visualizar());
+    }
+
+    private static void AtualizarConta()
+    {
+        Console.Write("Número da conta que deseja atualizar: ");
+        var numero = LerInteiro();
+
+        var contaExistente = Controller.ProcurarPorNumero(numero);
+
+        if (contaExistente is null)
+        {
+            ExibirErro("Conta não encontrada.");
+            return;
+        }
+
+        Console.Write("Nova agência: ");
+        var agencia = LerInteiro();
+
+        Console.Write("Novo titular: ");
+        var titular = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(titular))
+        {
+            titular = contaExistente.Titular;
+        }
+
+        Conta contaAtualizada;
+
+        if (contaExistente is ContaCorrente corrente)
+        {
+            Console.Write("Novo limite: ");
+            var limite = LerDecimal();
+
+            contaAtualizada = new ContaCorrente(
+                numero,
+                agencia,
+                titular,
+                corrente.Saldo,
+                limite);
+        }
+        else if (contaExistente is ContaPoupanca poupanca)
+        {
+            Console.Write("Novo aniversário da poupança: ");
+            var aniversario = LerInteiro();
+
+            contaAtualizada = new ContaPoupanca(
+                numero,
+                agencia,
+                titular,
+                poupanca.Saldo,
+                aniversario);
+        }
+        else
+        {
+            ExibirErro("Tipo de conta inválido.");
+            return;
+        }
+
+        try
+        {
+            var sucesso = Controller.Atualizar(contaAtualizada);
+
+            if (sucesso)
+            {
+                ExibirSucesso("Conta atualizada com sucesso.");
+            }
+            else
+            {
+                ExibirErro("Não foi possível atualizar a conta.");
+            }
+        }
+        catch (ArgumentException erro)
+        {
+            ExibirErro(erro.Message);
+        }
+    }
+
+    private static void ApagarConta()
+    {
+        Console.Write("Número da conta que deseja apagar: ");
+        var numero = LerInteiro();
+
+        var sucesso = Controller.Deletar(numero);
+
+        if (sucesso)
+        {
+            ExibirSucesso("Conta apagada com sucesso.");
+        }
+        else
+        {
+            ExibirErro("Conta não encontrada.");
+        }
     }
 
     private static int LerInteiro()
@@ -103,6 +271,35 @@ public class Menu
 
             ExibirErro("Digite um número inteiro válido: ", manterNaLinha: true);
         }
+    }
+
+    private static decimal LerDecimal()
+    {
+        while (true)
+        {
+            var entrada = Console.ReadLine();
+
+            if (decimal.TryParse(entrada, out var valor))
+            {
+                return valor;
+            }
+
+            ExibirErro("Digite um valor decimal válido: ", manterNaLinha: true);
+        }
+    }
+
+    private static void ExibirCabecalho()
+    {
+        Console.Clear();
+
+        Console.WriteLine(Cores.Ciano + "========================================" + Cores.Reset);
+        Console.WriteLine(Cores.Ciano + "       SISTEMA CONTA BANCÁRIA           " + Cores.Reset);
+        Console.WriteLine(Cores.Ciano + "========================================" + Cores.Reset);
+    }
+
+    private static void ExibirSucesso(string mensagem)
+    {
+        Console.WriteLine(Cores.Verde + mensagem + Cores.Reset);
     }
 
     private static void ExibirErro(string mensagem, bool manterNaLinha = false)
