@@ -60,17 +60,59 @@ public class ContaController : ContaRepository
 
     public bool Sacar(int numero, decimal valor)
     {
-        return false;
+        var conta = ProcurarPorNumero(numero);
+
+        if (conta is null)
+        {
+            return false;
+        }
+
+        return conta.Sacar(valor);
     }
 
     public bool Depositar(int numero, decimal valor)
     {
-        return false;
+        var conta = ProcurarPorNumero(numero);
+
+        if (conta is null)
+        {
+            return false;
+        }
+
+        return conta.Depositar(valor);
     }
 
     public bool Transferir(int numeroOrigem, int numeroDestino, decimal valor)
     {
-        return false;
+        if (numeroOrigem == numeroDestino)
+        {
+            return false;
+        }
+
+        var origem = ProcurarPorNumero(numeroOrigem);
+        var destino = ProcurarPorNumero(numeroDestino);
+
+        if (origem is null || destino is null)
+        {
+            return false;
+        }
+
+        var saqueRealizado = origem.Sacar(valor);
+
+        if (!saqueRealizado)
+        {
+            return false;
+        }
+
+        var depositoRealizado = destino.Depositar(valor);
+
+        if (!depositoRealizado)
+        {
+            origem.Depositar(valor);
+            return false;
+        }
+
+        return true;
     }
 
     private int GerarNumero()

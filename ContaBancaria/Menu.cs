@@ -54,15 +54,15 @@ public class Menu
                     break;
 
                 case 6:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    Sacar();
                     break;
 
                 case 7:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    Depositar();
                     break;
 
                 case 8:
-                    Console.WriteLine("Funcionalidade a implementar.");
+                    Transferir();
                     break;
 
                 case 0:
@@ -255,6 +255,68 @@ public class Menu
         else
         {
             ExibirErro("Conta não encontrada.");
+        }
+    }
+    private static void Sacar()
+    {
+        Console.Write("Número da conta: ");
+        var numero = LerInteiro();
+
+        Console.Write("Valor do saque: ");
+        var valor = LerDecimal();
+
+        var sucesso = Controller.Sacar(numero, valor);
+
+        if (sucesso)
+        {
+            ExibirSucesso("Saque realizado com sucesso.");
+        }
+        else
+        {
+            ExibirErro("Saque não realizado. Verifique conta, valor e saldo.");
+        }
+    }
+
+    private static void Depositar()
+    {
+        Console.Write("Número da conta: ");
+        var numero = LerInteiro();
+
+        Console.Write("Valor do depósito: ");
+        var valor = LerDecimal();
+
+        var sucesso = Controller.Depositar(numero, valor);
+
+        if (sucesso)
+        {
+            ExibirSucesso("Depósito realizado com sucesso.");
+        }
+        else
+        {
+            ExibirErro("Depósito não realizado. Verifique conta e valor.");
+        }
+    }
+
+    private static void Transferir()
+    {
+        Console.Write("Conta de origem: ");
+        var origem = LerInteiro();
+
+        Console.Write("Conta de destino: ");
+        var destino = LerInteiro();
+
+        Console.Write("Valor da transferência: ");
+        var valor = LerDecimal();
+
+        var sucesso = Controller.Transferir(origem, destino, valor);
+
+        if (sucesso)
+        {
+            ExibirSucesso("Transferência realizada com sucesso.");
+        }
+        else
+        {
+            ExibirErro("Transferência não realizada. Verifique contas, valor e saldo.");
         }
     }
 
