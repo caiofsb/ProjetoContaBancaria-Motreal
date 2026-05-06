@@ -19,5 +19,6 @@ public interface ContaRepository
     bool Depositar(int numero, decimal valor);
 
     bool Transferir(int numeroOrigem, int numeroDestino, decimal valor);
-    
+
+    IReadOnlyList<Transacao> ExibirExtrato(int numero);
 }

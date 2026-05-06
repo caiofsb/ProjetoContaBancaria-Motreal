@@ -1,0 +1,35 @@
+{
+  "ProximoNumero": 2,
+  "ProximoIdTransacao": 3,
+  "Contas": [
+    {
+      "Numero": 1,
+      "Agencia": 50,
+      "Tipo": 1,
+      "Titular": "Caio",
+      "Saldo": 129000,
+      "Limite": 5000,
+      "Aniversario": 0
+    }
+  ],
+  "Transacoes": [
+    {
+      "Id": 1,
+      "Data": "2026-05-06T13:02:38.9066536-03:00",
+      "Tipo": 2,
+      "Valor": 6000,
+      "ContaOrigem": 1,
+      "ContaDestino": null,
+      "Descricao": "Saque realizado"
+    },
+    {
+      "Id": 2,
+      "Data": "2026-05-06T13:03:00.8255349-03:00",
+      "Tipo": 1,
+      "Valor": 75000,
+      "ContaOrigem": 1,
+      "ContaDestino": null,
+      "Descricao": "Dep\u00F3sito realizado"
+    }
+  ]
+}

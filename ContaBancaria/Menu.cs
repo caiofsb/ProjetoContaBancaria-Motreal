@@ -24,6 +24,7 @@ public class Menu
             Console.WriteLine("6 - Sacar");
             Console.WriteLine("7 - Depositar");
             Console.WriteLine("8 - Transferir");
+            Console.WriteLine("9 - Ver extrato");
             Console.WriteLine("0 - Sair");
 
             Console.Write("\nEscolha uma opção: ");
@@ -67,6 +68,10 @@ public class Menu
 
                 case 0:
                     Console.WriteLine("Sistema finalizado.");
+                    break;
+
+                case 9:
+                    VerExtrato();
                     break;
 
                 default:
@@ -317,6 +322,32 @@ public class Menu
         else
         {
             ExibirErro("Transferência não realizada. Verifique contas, valor e saldo.");
+        }
+    }
+    private static void VerExtrato()
+    {
+        Console.Write("Número da conta: ");
+        var numero = LerInteiro();
+
+        if (Controller.ProcurarPorNumero(numero) is null)
+        {
+            ExibirErro("Conta não encontrada.");
+            return;
+        }
+
+        var extrato = Controller.ExibirExtrato(numero);
+
+        Console.WriteLine($"EXTRATO DA CONTA {numero}\n");
+
+        if (!extrato.Any())
+        {
+            Console.WriteLine("Nenhuma transação encontrada.");
+            return;
+        }
+
+        foreach (var transacao in extrato)
+        {
+            Console.WriteLine(transacao);
         }
     }
 
