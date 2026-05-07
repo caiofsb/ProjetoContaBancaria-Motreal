@@ -24,7 +24,7 @@ O objetivo deste projeto era praticar os principais conceitos de C# e Orientaç�
 
 ## Estrutura do projeto
 
-
+```text
 ProjetoContaBancaria/
 ├── ContaBancaria/
 │   ├── Controller/
@@ -52,7 +52,7 @@ ProjetoContaBancaria/
 │   └── ContaBancaria.Tests.csproj
 ├── ProjetoContaBancaria.sln
 └── README.md
-
+```
 ---
 
 ## Funcionalidades
