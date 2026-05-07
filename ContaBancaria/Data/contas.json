@@ -1,6 +1,6 @@
 {
-  "ProximoNumero": 2,
-  "ProximoIdTransacao": 3,
+  "ProximoNumero": 3,
+  "ProximoIdTransacao": 7,
   "Contas": [
     {
       "Numero": 1,
@@ -9,6 +9,15 @@
       "Titular": "Caio",
       "Saldo": 129000,
       "Limite": 5000,
+      "Aniversario": 0
+    },
+    {
+      "Numero": 2,
+      "Agencia": 1,
+      "Tipo": 1,
+      "Titular": "Caio Felipe[",
+      "Saldo": -900,
+      "Limite": 1000,
       "Aniversario": 0
     }
   ],
@@ -30,6 +39,42 @@
       "ContaOrigem": 1,
       "ContaDestino": null,
       "Descricao": "Dep\u00F3sito realizado"
+    },
+    {
+      "Id": 3,
+      "Data": "2026-05-07T17:29:22.6200104-03:00",
+      "Tipo": 2,
+      "Valor": 1200,
+      "ContaOrigem": 2,
+      "ContaDestino": null,
+      "Descricao": "Saque realizado"
+    },
+    {
+      "Id": 4,
+      "Data": "2026-05-07T17:30:45.49986-03:00",
+      "Tipo": 2,
+      "Valor": 4800,
+      "ContaOrigem": 2,
+      "ContaDestino": null,
+      "Descricao": "Saque realizado"
+    },
+    {
+      "Id": 5,
+      "Data": "2026-05-07T17:31:47.9945314-03:00",
+      "Tipo": 1,
+      "Valor": 800,
+      "ContaOrigem": 2,
+      "ContaDestino": null,
+      "Descricao": "Dep\u00F3sito realizado"
+    },
+    {
+      "Id": 6,
+      "Data": "2026-05-07T17:32:13.0105859-03:00",
+      "Tipo": 2,
+      "Valor": 700,
+      "ContaOrigem": 2,
+      "ContaDestino": null,
+      "Descricao": "Saque realizado"
     }
   ]
 }
